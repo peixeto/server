@@ -2,3 +2,25 @@
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
   "features": {}
 }
+
+{
+  "name": "Java 25",
+  "image": "mcr.microsoft.com/devcontainers/java:1-25",   // ou a tag mais recente com Java 25
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "25",
+      "installMaven": "true",
+      "installGradle": "true"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vscjava.vscode-maven",
+        "vscjava.vscode-gradle"
+      ]
+    }
+  },
+  "postCreateCommand": "java -version"
+}
